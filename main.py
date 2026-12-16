@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Funniest One-Line Excuse for Hitting
-Snooze (v1).
+Snooze (v2).
 
 Gate: program writes /output/entry.txt, UTF-8,
 1-120 chars, exactly one line.
@@ -35,13 +35,11 @@ Candidates judged against the criteria:
 WINNER (86 chars): DRAFT B. It is the excuse
 itself, not a joke about excuses, and it fits
 the 120-char gate easily.
+v2 (round 1: 2566/3965, score 463921): the fairness grievance was recognisable but flat. v2 turns it into a trial - a crime, a punishment, and a court that is itself asleep - so the excuse gains a second twist on the final words while staying a usable excuse (criteria 2, 4, 5).
 """
 import os
 
-ENTRY = (
-    "I hit snooze because 5 a.m. me shouldn't "
-    "be punished for decisions made by 11 p.m. me."
-)
+ENTRY = "I hit snooze because 5 a.m. me is being punished for a crime committed by 11 p.m. me, and the court is still asleep."
 
 
 def main():
@@ -51,7 +49,7 @@ def main():
     assert ENTRY.encode("utf-8").decode("utf-8") == ENTRY
     # Usable excuse shape: cause first, twist last (criteria 1, 5):
     assert ENTRY.startswith("I hit snooze because")
-    assert ENTRY.endswith("11 p.m. me.")
+    assert ENTRY.endswith("the court is still asleep.")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
